@@ -1,107 +1,46 @@
-# React
+# EduMitra AI
 
-A modern React-based project utilizing the latest frontend technologies and tools for building responsive web applications.
+A front-end prototype of a study companion for school students: a tutor chat, a doubt solver, quizzes, study plans and a parent dashboard.
 
-## 🚀 Features
+**Live demo:** https://adhishvar27.github.io/ai/
 
-- **React 18** - React version with improved rendering and concurrent features
-- **Vite** - Lightning-fast build tool and development server
-- **Redux Toolkit** - State management with simplified Redux setup
-- **TailwindCSS** - Utility-first CSS framework with extensive customization
-- **React Router v6** - Declarative routing for React applications
-- **Data Visualization** - Integrated D3.js and Recharts for powerful data visualization
-- **Form Management** - React Hook Form for efficient form handling
-- **Animation** - Framer Motion for smooth UI animations
-- **Testing** - Jest and React Testing Library setup
+> **Prototype:** this repo is the user interface only. Tutor replies, scanned text, quiz questions and progress figures are sample data. No AI model or backend is connected yet.
 
-## 📋 Prerequisites
+## Screens
 
-- Node.js (v14.x or higher)
-- npm or yarn
+| Screen | What it shows |
+| --- | --- |
+| Home dashboard | Daily goal, study streak, today's plan, recent doubts and deadlines |
+| AI tutor chat | Chat interface with suggestions, voice and image input flows |
+| Doubt solver | Photo capture, text extraction and step-by-step solution flow |
+| Quiz | Timed questions with explanations, streaks and a results page |
+| Study plan generator | Step-by-step form that produces a plan you can save or export as JSON |
+| Parent dashboard | Performance charts, weak areas, screen time and weekly reports |
 
-## 🛠️ Installation
+## Tech stack
 
-1. Install dependencies:
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-   
-2. Start the development server:
-   ```bash
-   npm start
-   # or
-   yarn start
-   ```
+React 18 · Vite · Tailwind CSS · React Router · Recharts
 
-## 📁 Project Structure
-
-```
-react_app/
-├── public/             # Static assets
-├── src/
-│   ├── components/     # Reusable UI components
-│   ├── pages/          # Page components
-│   ├── styles/         # Global styles and Tailwind configuration
-│   ├── App.jsx         # Main application component
-│   ├── Routes.jsx      # Application routes
-│   └── index.jsx       # Application entry point
-├── .env                # Environment variables
-├── index.html          # HTML template
-├── package.json        # Project dependencies and scripts
-├── tailwind.config.js  # Tailwind CSS configuration
-└── vite.config.js      # Vite configuration
-```
-
-## 🧩 Adding Routes
-
-To add new routes to the application, update the `Routes.jsx` file:
-
-```jsx
-import { useRoutes } from "react-router-dom";
-import HomePage from "pages/HomePage";
-import AboutPage from "pages/AboutPage";
-
-const ProjectRoutes = () => {
-  let element = useRoutes([
-    { path: "/", element: <HomePage /> },
-    { path: "/about", element: <AboutPage /> },
-    // Add more routes as needed
-  ]);
-
-  return element;
-};
-```
-
-## 🎨 Styling
-
-This project uses Tailwind CSS for styling. The configuration includes:
-
-- Forms plugin for form styling
-- Typography plugin for text styling
-- Aspect ratio plugin for responsive elements
-- Container queries for component-specific responsive design
-- Fluid typography for responsive text
-- Animation utilities
-
-## 📱 Responsive Design
-
-The app is built with responsive design using Tailwind CSS breakpoints.
-
-
-## 📦 Deployment
-
-Build the application for production:
+## Run locally
 
 ```bash
-npm run build
+npm install
+npm start
 ```
 
-## 🙏 Acknowledgments
+Then open http://localhost:4028. Use `npm run build` for a production build in `dist/`.
 
-- Built with [Rocket.new](https://rocket.new)
-- Powered by React and Vite
-- Styled with Tailwind CSS
+## Structure
 
-Built with ❤️ on Rocket.new
+```
+src/
+├── components/   shared UI such as header, navigation, buttons and inputs
+├── pages/        one folder per screen, each with its own components
+├── styles/       Tailwind and global styles
+└── Routes.jsx    route definitions
+```
+
+## Next steps
+
+- Connect the tutor chat and doubt solver to a language model through a backend
+- Replace the sample data with a real API and user accounts
